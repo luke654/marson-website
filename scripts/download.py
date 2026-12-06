@@ -12,6 +12,12 @@ URLS = [
     "http://feed.getrix.it/xml/45AD2DB4-A85B-4238-A537-35259EFAB356.zip",
 ]
 
+# Prezzi decisi dall'agenzia che vincono su quello del feed Getrix
+# (IDImmobile -> prezzo in euro). Toglierli quando Getrix è allineato.
+PRICE_OVERRIDES = {
+    "193721163": 57000,  # Busto Garolfo, via Gramsci, bilocale (Gianfranco, WhatsApp 03/12/2026)
+}
+
 XML_DIR = "output/xml"
 OUTPUT_JSON = "docs/feed.json"
 
@@ -86,6 +92,20 @@ for url in URLS:
         if kept:
             print(f"  tengo il feed precedente: {list(kept)}")
             all_data.update(kept)
+
+def apply_price_overrides(feeds):
+    for feed in feeds.values():
+        immobili = feed.get("data", {}).get("Immobile", [])
+        if isinstance(immobili, dict):
+            immobili = [immobili]
+        for im in immobili:
+            pid = im.get("@attributes", {}).get("IDImmobile")
+            if pid in PRICE_OVERRIDES:
+                im["Prezzo"] = {"#text": f"{PRICE_OVERRIDES[pid]}.0000"}
+                print(f"  prezzo forzato per {pid}: {PRICE_OVERRIDES[pid]}")
+
+
+apply_price_overrides(all_data)
 
 output = {
     "generated_at": datetime.utcnow().isoformat() + "Z",
