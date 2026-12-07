@@ -17,6 +17,8 @@ export interface SoldProperty {
  * Se l'array è vuoto il blocco non viene mostrato.
  */
 export const soldProperties: SoldProperty[] = [
+  // Da Ivan Marson (WhatsApp, 07/12/2026)
+  { id: "calcutta-10", image: "/venduti/sanvittore-calcutta-10.jpg", comune: "San Vittore Olona", address: "Via Calcutta 10", soldDate: "2026-12-07" },
   // Da Ivan Marson (WhatsApp, 02/12/2026)
   { id: "montebianco-5", image: "/venduti/canegrate-montebianco-5.jpg", comune: "Canegrate", address: "Via Montebianco 5", soldDate: "2026-12-02" },
   // Da Ivan Marson (WhatsApp, 23/11/2026)
